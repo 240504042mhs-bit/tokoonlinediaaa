@@ -13,7 +13,7 @@
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
       <div class="flex items-center space-x-2">
         <span class="text-2xl">🛍️</span>
-        <h1 class="text-xl font-bold text-slate-900 tracking-tight">tokoonlinediaaa</h1>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">celofashion</h1>
       </div>
       <button onclick="toggleCart()" class="relative p-2.5 bg-indigo-50 text-indigo-600 rounded-full hover:bg-indigo-100 transition">
         🛒 <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
@@ -24,8 +24,8 @@
   <!-- Banner & Katalog Produk -->
   <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
     <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 rounded-2xl p-6 md:p-10 text-white mb-8 shadow-lg">
-      <h2 class="text-2xl md:text-4xl font-extrabold mb-2">Welcome To My Store</h2>
-      <p class="text-hex-100 max-w-xl text-sm md:text-base">Dukung wirausaha muda! Belanja mudah, cepat, dan terhubung langsung ke WhatsApp.</p>
+      <h2 class="text-2xl md:text-4xl font-extrabold mb-2">welcome to our official store</h2>
+      <p class="text-hex-100 max-w-xl text-sm md:text-base">temukan produk pilihan dengan kualitas terbaik, harga terjangkau, dan pemesanan mudah melalui WhatsApp.</p>
     </div>
 
     <div id="product-loading" class="text-center py-16 text-slate-500">
@@ -37,14 +37,15 @@
   </main>
 
   <!-- Footer Website -->
-  <footer class="bg-hex border-t py-6 text-center text-xs text-slate-500">
-    <p>© 2026 Toko Kreatif Mahasiswa. All rights reserved.</p>
-    <p class="mt-1 font-semibold text-indigo-600">Powered by diaaa</p>
-  </jangan lupa follow yaa>
+  <footer class="bg-white border-t py-6 text-center text-xs text-slate-500">
+    <p>© 2026 official store. All rights reserved.</p>
+    <p class="mt-1 font-semibold text-indigo-600">Powered by official store</p>
+  <p class="mt-1">follow media sosial kami untuk informasi produk terbaru.</p>
 
+</footer>
   <!-- Modal Drawer Keranjang Belanja -->
-  <div id="cart-modal" class="fixed inset-0 bg-black/50 z-30 hidden flex justify-end">
-    <div class="bg-hex w-full max-w-md h-full flex flex-col p-6 shadow-2xl overflow-y-auto">
+  <div id="cart-modal" div class=class="fixed inset-0 bg-black/50 z-30 hidden flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col p-6 shadow-2xl overflow-y-auto">
       <div class="flex justify-between items-center pb-4 border-b">
         <h4 class="text-lg font-bold text-slate-900">Keranjang Belanja</h4>
         <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
@@ -82,7 +83,7 @@
   <!-- Logika JavaScript -->
   <script>
     // 1. Masukkan URL Apps Script Anda (/exec) dan Nomor WhatsApp Admin di bawah ini:
-    const API_URL = "https://script.google.com/macros/s/AKfycbznJ2vq8U3KEin6ymLmH0pCYdeHMtbr3MLyme3lFwjVOPubm3FP9CoEVWgCKXGLeWRfvw/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbycfec5BQK17d_yKSuBdwmPdTezFpdsf0HBFar_E09HKh_dsTcNPxMSf103JsEUnyng/exec";
     const WA_ADMIN = "6282339466719"; // Format: 628xxxxxxxxxx (awalan 62)
 
     let products = [];
@@ -196,8 +197,7 @@
         textWA += `Mohon info nomor rekening dan total ongkirnya. Terima kasih!`;
 
         // Buka WhatsApp Admin di tab baru
-        window.open(`https://wa.me/${6282339466719}?text=${encodeURIComponent(textWA)}`, "_blank");
-
+        window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(textWA)}`, "_blank");
         // Reset keranjang belanja
         cart = [];
         updateCartUI();
