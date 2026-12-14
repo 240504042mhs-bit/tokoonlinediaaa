@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAPA FASHION - toko online fashion pilihan untuk hijab, alas kaki, dan aksesoris.">
+  <title>SAPA FASHION | Toko Fashion Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .product-image { transition: transform .35s ease; }
+    .product-card:hover .product-image { transform: scale(1.04); }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2">
+        <span class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-2xl">🛍️</span>
+        <span>
+          <span class="block text-lg sm:text-xl font-extrabold tracking-wide text-slate-900">SAPA FASHION</span>
+          <span class="block text-[10px] tracking-[.22em] text-rose-600 font-semibold">STYLE • COMFORT • CONFIDENCE</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a class="hover:text-rose-600" href="#beranda">Beranda</a>
+        <a class="hover:text-rose-600" href="#produk">Produk</a>
+        <a class="hover:text-rose-600" href="#tentang">Tentang Kami</a>
+        <a class="hover:text-rose-600" href="#kontak">Kontak</a>
+      </nav>
+      <button onclick="toggleCart()" class="relative rounded-full bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 font-bold text-sm shadow-sm">
+        🛒 Keranjang
+        <span id="cart-count" class="ml-1 inline-flex items-center justify-center bg-white text-rose-700 rounded-full w-5 h-5 text-xs">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO -->
+    <section id="beranda" class="bg-gradient-to-br from-rose-700 via-rose-600 to-orange-500 text-white overflow-hidden">
+      <div class="hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="inline-flex bg-white/15 border border-white/25 rounded-full px-4 py-2 text-xs font-bold tracking-wider mb-5">FASHION STORE • ONLINE SHOP</span>
+            <h1 class="text-4xl md:text-6xl font-black leading-tight">Tampil Percaya Diri, <span class="text-amber-200">Setiap Hari.</span></h1>
+            <p class="mt-5 text-rose-50 text-base md:text-lg max-w-xl leading-relaxed">Temukan pilihan hijab, flat shoes, dan fashion essentials yang nyaman untuk menemani aktivitasmu.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#produk" class="bg-white text-rose-700 hover:bg-rose-50 rounded-xl px-6 py-3 font-extrabold shadow-lg">Belanja Sekarang</a>
+              <a href="#tentang" class="border border-white/70 hover:bg-white/10 rounded-xl px-6 py-3 font-bold">Kenal Toko Kami</a>
+            </div>
+            <p class="mt-6 text-xs text-rose-100">Belanja mudah • Pemesanan melalui WhatsApp • Pelayanan ramah</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 max-w-lg md:ml-auto">
+            <img class="rounded-3xl h-48 md:h-64 w-full object-cover shadow-xl border-4 border-white/20" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700" alt="Aksesori fashion">
+            <img class="rounded-3xl h-48 md:h-64 w-full object-cover shadow-xl border-4 border-white/20 mt-8" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700" alt="Sepatu wanita">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="max-w-7xl mx-auto px-4 py-7">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">✨</span><div><p class="font-bold text-sm">Pilihan Fashion</p><p class="text-xs text-slate-500">Produk pilihan untuk aktivitasmu</p></div></div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">💬</span><div><p class="font-bold text-sm">Pesan via WhatsApp</p><p class="text-xs text-slate-500">Komunikasi langsung dengan admin</p></div></div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 flex items-center gap-3"><span class="text-2xl">📦</span><div><p class="font-bold text-sm">Informasi Pesanan</p><p class="text-xs text-slate-500">Pesanan dicatat melalui sistem toko</p></div></div>
+      </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="max-w-7xl mx-auto px-4 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+        <div>
+          <p class="text-rose-600 font-extrabold text-xs tracking-[.2em]">KOLEKSI KAMI</p>
+          <h2 class="text-3xl font-black text-slate-900 mt-1">Produk Pilihan</h2>
+          <p class="text-slate-500 text-sm mt-2">Pilih produk favoritmu dan masukkan ke keranjang.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="search-product" type="search" oninput="renderProducts()" placeholder="Cari produk..." class="border border-stone-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-rose-300">
+          <select id="category-filter" onchange="renderProducts()" class="border border-stone-300 rounded-xl px-4 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-rose-300">
+            <option value="">Semua kategori</option>
+            <option value="Hijab">Hijab</option>
+            <option value="Flat Shoes">Flat Shoes</option>
+            <option value="Aksesoris">Aksesoris</option>
+            <option value="Fashion">Fashion</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-status" class="mb-5 text-sm text-slate-500">Menghubungkan katalog produk...</div>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- PROFIL PEMILIK / PERSONAL BRANDING -->
+    <section id="tentang" class="bg-white border-y border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-5 gap-8 items-center">
+        <div class="md:col-span-2">
+          <div class="rounded-3xl bg-gradient-to-br from-rose-100 to-orange-100 p-8 text-center">
+            <div class="w-28 h-28 mx-auto rounded-full bg-white shadow flex items-center justify-center text-5xl">👤</div>
+            <p class="mt-4 text-xs font-bold tracking-[.2em] text-rose-600">OWNER & FOUNDER</p>
+            <h3 class="text-xl font-black text-slate-900 mt-1">Lalu Sapta Rizki Maulana</h3>
+            <p class="text-sm text-slate-600 mt-1">Mahasiswa Kewirausahaan</p>
+          </div>
+        </div>
+        <div class="md:col-span-3">
+          <p class="text-rose-600 font-extrabold text-xs tracking-[.2em]">TENTANG PEMILIK USAHA</p>
+          <h2 class="text-3xl font-black mt-2 text-slate-900">Membangun Usaha Melalui Kreativitas Digital</h2>
+          <p class="mt-4 text-slate-600 leading-relaxed">SAPA FASHION merupakan konsep toko online fashion yang dikembangkan sebagai sarana pembelajaran kewirausahaan dan pemasaran digital. Toko ini menyediakan pilihan produk fashion seperti hijab, flat shoes, dan aksesoris untuk mendukung penampilan sehari-hari.</p>
+          <p class="mt-3 text-slate-600 leading-relaxed">Sebagai pemilik usaha, saya berupaya mengembangkan pelayanan yang ramah, informasi produk yang jelas, serta proses pemesanan yang mudah dijangkau oleh pelanggan melalui media digital.</p>
+          <div class="grid sm:grid-cols-2 gap-5 mt-7">
+            <div class="bg-rose-50 rounded-2xl p-5">
+              <h3 class="font-extrabold text-rose-700">Visi</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">Menjadi toko fashion online yang kreatif, terpercaya, dan mampu memberikan pilihan produk yang nyaman serta sesuai kebutuhan pelanggan.</p>
+            </div>
+            <div class="bg-orange-50 rounded-2xl p-5">
+              <h3 class="font-extrabold text-orange-700">Misi</h3>
+              <ul class="text-sm text-slate-600 mt-2 space-y-1 list-disc pl-4">
+                <li>Menyediakan produk fashion dengan informasi yang jelas.</li>
+                <li>Memberikan pelayanan yang ramah dan responsif.</li>
+                <li>Memanfaatkan teknologi digital untuk pemasaran.</li>
+                <li>Mengembangkan usaha secara kreatif dan bertanggung jawab.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR PEMESANAN -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-8">
+        <p class="text-rose-600 font-extrabold text-xs tracking-[.2em]">CARA BERBELANJA</p>
+        <h2 class="text-3xl font-black text-slate-900 mt-1">Mudah dalam 4 Langkah</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border rounded-2xl p-5"><span class="text-2xl">01 🛍️</span><h3 class="font-bold mt-3">Pilih Produk</h3><p class="text-sm text-slate-500 mt-1">Lihat katalog, harga, dan stok produk.</p></div>
+        <div class="bg-white border rounded-2xl p-5"><span class="text-2xl">02 🛒</span><h3 class="font-bold mt-3">Masukkan Keranjang</h3><p class="text-sm text-slate-500 mt-1">Atur barang yang ingin dipesan.</p></div>
+        <div class="bg-white border rounded-2xl p-5"><span class="text-2xl">03 📲</span><h3 class="font-bold mt-3">Checkout</h3><p class="text-sm text-slate-500 mt-1">Isi data pembeli dan kirim pesanan.</p></div>
+        <div class="bg-white border rounded-2xl p-5"><span class="text-2xl">04 📦</span><h3 class="font-bold mt-3">Konfirmasi Admin</h3><p class="text-sm text-slate-500 mt-1">Admin mengonfirmasi stok, ongkir, dan pembayaran.</p></div>
+      </div>
+    </section>
+
+    <!-- KONTAK DAN SOSIAL MEDIA -->
+    <section id="kontak" class="bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8">
+        <div>
+          <p class="text-rose-300 font-extrabold text-xs tracking-[.2em]">HUBUNGI KAMI</p>
+          <h2 class="text-3xl font-black mt-2">Ada yang ingin ditanyakan?</h2>
+          <p class="text-slate-300 mt-3 text-sm leading-relaxed">Hubungi admin untuk menanyakan ketersediaan produk, ongkos kirim, dan informasi pembayaran.</p>
+          <a id="contact-wa" href="#" target="_blank" rel="noopener" class="inline-flex mt-5 bg-emerald-500 hover:bg-emerald-600 rounded-xl px-5 py-3 font-bold">Chat Admin WhatsApp</a>
+        </div>
+        <div class="bg-white/10 border border-white/10 rounded-2xl p-6">
+          <h3 class="font-extrabold text-lg">Media Sosial Toko</h3>
+          <p class="text-slate-300 text-sm mt-2">Tambahkan tautan akun media sosial milik toko pada pengaturan di bagian awal kode website sebelum dikumpulkan.</p>
+          <div class="grid grid-cols-3 gap-3 mt-5 text-center">
+            <a id="instagram-link" href="#" target="_blank" rel="noopener" class="rounded-xl bg-white/10 hover:bg-white/20 p-3 text-sm font-bold">Instagram</a>
+            <a id="facebook-link" href="#" target="_blank" rel="noopener" class="rounded-xl bg-white/10 hover:bg-white/20 p-3 text-sm font-bold">Facebook</a>
+            <a id="tiktok-link" href="#" target="_blank" rel="noopener" class="rounded-xl bg-white/10 hover:bg-white/20 p-3 text-sm font-bold">TikTok</a>
+          </div>
+          <p id="social-note" class="text-xs text-amber-200 mt-4">Tautan media sosial belum diisi.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-slate-500 px-4">
+    <p>© <span id="year"></span> SAPA FASHION. All rights reserved.</p>
+    <p class="mt-1">Dikelola oleh Lalu Sapta Rizki Maulana | Toko Online Berbasis Digital</p>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden">
+    <div class="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b flex items-center justify-between">
+        <div><p class="text-xs text-rose-600 font-bold tracking-wider">SAPA FASHION</p><h2 class="text-xl font-black">Keranjang Belanja</h2></div>
+        <button onclick="toggleCart()" aria-label="Tutup keranjang" class="text-3xl text-slate-400 hover:text-slate-800">&times;</button>
+      </div>
+      <div id="cart-items" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+      <div class="border-t p-5 space-y-4">
+        <div class="flex justify-between font-black text-lg"><span>Total Produk</span><span id="cart-total" class="text-rose-600">Rp 0</span></div>
+        <p class="text-xs text-slate-500">Ongkos kirim akan dikonfirmasi admin setelah alamat diterima.</p>
+        <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-3">
+          <input id="cust-name" required class="w-full border rounded-xl px-3 py-3 text-sm" placeholder="Nama lengkap">
+          <input id="cust-phone" required type="tel" class="w-full border rounded-xl px-3 py-3 text-sm" placeholder="Nomor WhatsApp aktif">
+          <textarea id="cust-address" required rows="2" class="w-full border rounded-xl px-3 py-3 text-sm" placeholder="Alamat lengkap pengiriman"></textarea>
+          <button id="btn-submit" type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl py-3">Beli Sekarang via WhatsApp 📲</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PENGATURAN TOKO: periksa bagian ini sebelum website dikumpulkan.
+    const API_URL = "https://script.google.com/macros/s/AKfycbznJ2vq8U3KEin6ymLmH0pCYdeHMtbr3MLyme3lFwjVOPubm3FP9CoEVWgCKXGLeWRfvw/exec";
+    const WA_ADMIN = "6282339466719";
+    const INSTAGRAM_URL = ""; // Isi dengan link akun Instagram toko, contoh: https://instagram.com/namatoko
+    const FACEBOOK_URL = "";  // Isi dengan link akun Facebook toko.
+    const TIKTOK_URL = "";    // Isi dengan link akun TikTok toko.
+
+    // Produk contoh akan tampil jika database belum bisa dihubungi.
+    // Untuk katalog asli, isi sheet Produk pada Google Sheets sesuai panduan dosen.
+    const DEMO_PRODUCTS = [
+      {id: 1, nama: "Hijab Pashmina Basic", kategori: "Hijab", harga: 35000, stok: 20, foto: "https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?w=700", deskripsi: "Hijab simpel untuk aktivitas sehari-hari."},
+      {id: 2, nama: "Hijab Segi Empat", kategori: "Hijab", harga: 28000, stok: 25, foto: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700", deskripsi: "Pilihan hijab praktis dengan tampilan anggun."},
+      {id: 3, nama: "Flat Shoes Wanita", kategori: "Flat Shoes", harga: 85000, stok: 10, foto: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700", deskripsi: "Alas kaki nyaman untuk kegiatan sehari-hari."},
+      {id: 4, nama: "Sandal Casual", kategori: "Flat Shoes", harga: 65000, stok: 12, foto: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=700", deskripsi: "Model casual yang mudah dipadukan."},
+      {id: 5, nama: "Tas Selempang", kategori: "Aksesoris", harga: 95000, stok: 8, foto: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700", deskripsi: "Tas praktis untuk melengkapi penampilan."},
+      {id: 6, nama: "Kacamata Fashion", kategori: "Aksesoris", harga: 45000, stok: 15, foto: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700", deskripsi: "Aksesoris sederhana untuk gaya sehari-hari."}
+    ];
+
+    let products = [];
+    let cart = [];
+
+    const rupiah = value => "Rp " + Number(value || 0).toLocaleString("id-ID");
+
+    function setupSocialLinks() {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("contact-wa").href = "https://wa.me/" + WA_ADMIN;
+      const links = [
+        ["instagram-link", INSTAGRAM_URL],
+        ["facebook-link", FACEBOOK_URL],
+        ["tiktok-link", TIKTOK_URL]
+      ];
+      let filled = 0;
+      links.forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (url && url.trim()) {
+          el.href = url;
+          filled++;
+        } else {
+          el.href = "#kontak";
+          el.addEventListener("click", event => {
+            event.preventDefault();
+            alert("Tautan akun media sosial ini belum diisi oleh pemilik toko.");
+          });
+        }
+      });
+      if (filled === 3) document.getElementById("social-note").textContent = "Kunjungi akun media sosial resmi SAPA FASHION.";
+      else document.getElementById("social-note").textContent = "Sebagian atau seluruh tautan media sosial perlu diisi sebelum dikumpulkan.";
+    }
+
+    async function loadProducts() {
+      const status = document.getElementById("product-status");
+      try {
+        const response = await fetch(API_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const result = await response.json();
+        if (!result || !Array.isArray(result.data)) throw new Error("Format data tidak sesuai");
+        products = result.data.filter(p => p && p.nama).map((p, index) => ({
+          ...p,
+          id: p.id ?? index + 1,
+          harga: Number(p.harga || 0),
+          stok: Number(p.stok || 0)
+        }));
+        if (!products.length) throw new Error("Belum ada produk di Google Sheets");
+        status.textContent = "Katalog berhasil dimuat dari Google Sheets.";
+      } catch (error) {
+        products = DEMO_PRODUCTS;
+        status.textContent = "Katalog contoh sedang ditampilkan karena database belum berhasil dimuat. Hubungkan dan isi Google Sheets sebelum demonstrasi.";
+        console.warn("Katalog Google Sheets tidak dapat dimuat:", error);
+      }
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const search = (document.getElementById("search-product").value || "").toLowerCase();
+      const category = document.getElementById("category-filter").value;
+      const filtered = products.filter(p =>
+        (String(p.nama || "").toLowerCase().includes(search) || String(p.deskripsi || "").toLowerCase().includes(search)) &&
+        (!category || String(p.kategori || "").toLowerCase() === category.toLowerCase())
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white border rounded-2xl p-8 text-center text-slate-500">Produk tidak ditemukan. Coba kata kunci lain.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const safeId = JSON.stringify(String(p.id)).replace(/'/g, "&#39;");
+        const image = p.foto || "https://via.placeholder.com/600x450?text=Foto+Produk";
+        const stock = Number(p.stok || 0);
+        return `
+          <article class="product-card bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="h-56 overflow-hidden bg-stone-100">
+              <img class="product-image w-full h-full object-cover" src="${image}" alt="${p.nama || "Produk fashion"}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x450?text=Foto+Produk'">
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wide bg-rose-50 text-rose-700 px-3 py-1 rounded-full">${p.kategori || "Fashion"}</span>
+                <span class="text-xs ${stock > 0 ? "text-emerald-600" : "text-red-500"} font-semibold">Stok: ${stock}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-lg mt-3">${p.nama || "Produk"}</h3>
+              <p class="text-sm text-slate-500 mt-1 flex-1">${p.deskripsi || "Produk fashion pilihan."}</p>
+              <div class="mt-5 pt-4 border-t flex items-center justify-between gap-2">
+                <span class="font-black text-rose-600">${rupiah(p.harga)}</span>
+                <button onclick='addToCart(${safeId})' ${stock <= 0 ? "disabled" : ""} class="rounded-xl px-3 py-2 text-xs font-extrabold ${stock > 0 ? "bg-slate-900 text-white hover:bg-rose-600" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">${stock > 0 ? "+ Keranjang" : "Stok Habis"}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => String(p.id) === String(id));
+      if (!product) return;
+      const current = cart.find(item => String(item.id) === String(id));
+      const inCart = current ? current.qty : 0;
+      if (inCart >= Number(product.stok || 0)) {
+        alert("Jumlah pesanan sudah mencapai stok yang tersedia.");
+        return;
+      }
+      if (current) current.qty++;
+      else cart.push({...product, qty: 1});
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+      const container = document.getElementById("cart-items");
+      if (!cart.length) {
+        container.innerHTML = '<div class="text-center py-12 text-slate-400"><div class="text-5xl mb-3">🛒</div><p>Keranjang masih kosong.</p><button onclick="toggleCart()" class="mt-4 text-rose-600 font-bold">Lanjut belanja</button></div>';
+      } else {
+        container.innerHTML = cart.map((item, index) => `
+          <div class="flex items-center justify-between gap-3 border rounded-xl p-3">
+            <div class="min-w-0"><p class="font-bold text-sm">${item.nama}</p><p class="text-xs text-slate-500">${rupiah(item.harga)} × ${item.qty}</p></div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="changeQty(${index}, -1)" class="w-7 h-7 rounded-full bg-stone-100 font-bold">−</button>
+              <span class="text-sm font-bold">${item.qty}</span>
+              <button onclick="changeQty(${index}, 1)" class="w-7 h-7 rounded-full bg-stone-100 font-bold">+</button>
+              <button onclick="removeItem(${index})" class="text-red-500 text-xs font-bold ml-1">Hapus</button>
+            </div>
+          </div>`).join("");
+      }
+      const total = cart.reduce((sum, item) => sum + Number(item.harga) * item.qty, 0);
+      document.getElementById("cart-total").textContent = rupiah(total);
+    }
+
+    function changeQty(index, amount) {
+      const item = cart[index];
+      if (!item) return;
+      const next = item.qty + amount;
+      if (next <= 0) return removeItem(index);
+      if (next > Number(item.stok || 0)) return alert("Jumlah melebihi stok tersedia.");
+      item.qty = next;
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-modal").classList.toggle("hidden");
+    }
+
+    async function handleCheckout(event) {
+      event.preventDefault();
+      if (!cart.length) return alert("Keranjang belanja masih kosong.");
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      if (!name || !phone || !address) return alert("Lengkapi semua data pembeli terlebih dahulu.");
+
+      const button = document.getElementById("btn-submit");
+      const invoice = "SAPA-" + Date.now().toString().slice(-8);
+      const payload = {
+        invoice: invoice,
+        tanggal: new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" }),
+        nama: name,
+        whatsapp: phone,
+        alamat: address,
+        items: cart.map(item => ({id: item.id, nama: item.nama, harga: Number(item.harga), qty: item.qty})),
+        total: cart.reduce((sum, item) => sum + Number(item.harga) * item.qty, 0)
+      };
+
+      let message = `Halo Admin SAPA FASHION, saya ingin memesan produk berikut.\n\n`;
+      message += `🧾 *Invoice: ${invoice}*\n`;
+      message += `👤 *Nama: ${payload.nama}*\n`;
+      message += `📱 *No. WhatsApp: ${payload.whatsapp}*\n`;
+      message += `📍 *Alamat: ${payload.alamat}*\n\n`;
+      message += `🛍️ *Daftar Pesanan:*\n`;
+      payload.items.forEach(item => {
+        message += `• ${item.nama} (${item.qty}x) = ${rupiah(item.harga * item.qty)}\n`;
+      });
+      message += `\n💰 *Total produk: ${rupiah(payload.total)}*\n`;
+      message += `Ongkos kirim akan dikonfirmasi admin. Mohon informasi pembayaran selanjutnya. Terima kasih.`;
+
+      button.disabled = true;
+      button.textContent = "Membuka WhatsApp...";
+      try {
+        // Apps Script versi panduan dosen membuat invoice dan menyimpan data pesanan di Sheet Pesanan.
+        // no-cors digunakan agar browser tetap dapat mengirim data ke Web App lintas domain.
+        fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify(payload)
+        }).catch(error => console.warn("Pengiriman ke Google Sheets gagal:", error));
+
+        window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(message)}`, "_blank");
+        cart = [];
+        updateCartUI();
+        document.getElementById("checkout-form").reset();
+        toggleCart();
+        alert("Pesan WhatsApp telah disiapkan. Pastikan tekan Kirim di WhatsApp agar admin menerima pesanan.");
+      } catch (error) {
+        alert("WhatsApp tidak dapat dibuka. Periksa koneksi internet dan coba kembali.");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Beli Sekarang via WhatsApp 📲";
+      }
+    }
+
+    setupSocialLinks();
+    updateCartUI();
+    loadProducts();
+  </script>
+</body>
+</html>
