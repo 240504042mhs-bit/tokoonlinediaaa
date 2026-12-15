@@ -144,6 +144,43 @@
 
     let products = [];
     let cart = [];
+    async function loadProducts() {
+  const loading = document.getElementById("product-loading");
+  const grid = document.getElementById("product-grid");
+
+  try {
+    loading.classList.remove("hidden");
+    loading.innerHTML = "<p class='font-medium'>Sedang memuat produk...</p>";
+
+    const res = await fetch(API_URL);
+    if (!res.ok) {
+      throw new Error("Gagal menghubungi database. Kode: " + res.status);
+    }
+
+    const json = await res.json();
+
+    if (!json || !Array.isArray(json.data)) {
+      throw new Error("Format data Google Sheets tidak sesuai.");
+    }
+
+    products = json.data;
+
+    if (products.length === 0) {
+      loading.innerHTML =
+        "<p class='text-rose-600 font-semibold'>Belum ada produk di Google Sheets.</p>";
+      grid.classList.add("hidden");
+      return;
+    }
+
+    renderProducts();
+
+  } catch (err) {
+    console.error("Kesalahan katalog:", err);
+    loading.innerHTML =
+      "<p class='text-rose-600 font-semibold'>Produk belum berhasil dimuat.</p>" +
+      "<p class='text-sm mt-2'>Periksa koneksi database Google Sheets.</p>";
+  }
+}
     <!-- Kategori Produk -->
     <section class="mb-8">
       <h3 class="text-2xl font-bold text-rose-800 mb-4">
@@ -161,17 +198,7 @@
     <h3 class="text-2xl font-bold text-rose-800 mb-5">
       Our Latest Collection
     </h3>
-    async function loadProducts() {
-      try {
-        const res = await fetch(API_URL);
-        const json = await res.json();
-        products = json.data;
-        renderProducts();
-      } catch (err) {
-        document.getElementById("product-loading").innerHTML = "<p class='text-rose-500 font-semibold'>Gagal memuat produk dari database.</p>";
-      }
-    }
-
+    
     function renderProducts() {
       const grid = document.getElementById("product-grid");
       grid.innerHTML = "";
