@@ -22,25 +22,65 @@
   </header>
 
   <!-- Banner & Katalog Produk -->
-      <!-- Banner Utama Seada.Store-->
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-rose-700 via-pink-500 to-rose-300 p-8 md:p-14 text-white mb-10 shadow-xl">
-      <div class="max-w-2xl">
-        <p class="uppercase tracking-widest text-sm font-semibold mb-3">
-          Welcome to Seada.Store
-        </p>
-        <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
-          Find Your Style, Be Confident!
-        </h2>
-        <p class="text-pink-50 text-sm md:text-base leading-relaxed mb-6">
-          Temukan koleksi fashion wanita, hijab, flat shoes,
-          tas, dan aksesori pilihan dengan gaya modern dan elegan.
-        </p>
-        <a href="#product-grid"
-          class="inline-block bg-white text-rose-700 font-bold px-6 py-3 rounded-full hover:bg-pink-100 transition">
-          SHOP NOW →
-        </a>
-      </div>
-    </section>
+     
+<!-- Banner & Katalog Produk -->
+<main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+
+  <!-- Banner Utama -->
+  <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-rose-700 via-pink-500 to-rose-300 p-8 md:p-14 text-white mb-10 shadow-xl">
+    <div class="max-w-2xl">
+      <p class="uppercase tracking-widest text-sm font-semibold mb-3">
+        Welcome to Seada.Store
+      </p>
+      <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+        Find Your Style, Be Confident!
+      </h2>
+      <p class="text-pink-50 text-sm md:text-base leading-relaxed mb-6">
+        Temukan koleksi fashion wanita, hijab, flat shoes,
+        tas, dan aksesori pilihan dengan gaya modern dan elegan.
+      </p>
+      <a href="#product-grid"
+        class="inline-block bg-white text-rose-700 font-bold px-6 py-3 rounded-full hover:bg-pink-100 transition">
+        SHOP NOW →
+      </a>
+    </div>
+  </section>
+
+  <!-- Kategori Produk -->
+  <section class="mb-8">
+    <h3 class="text-2xl font-bold text-rose-800 mb-4">
+      Shop By Category
+    </h3>
+    <div class="flex flex-wrap gap-3">
+      <a href="#product-grid" class="bg-white border border-rose-200 text-rose-700 px-5 py-3 rounded-full">Fashion</a>
+      <a href="#product-grid" class="bg-white border border-rose-200 text-rose-700 px-5 py-3 rounded-full">Hijab</a>
+      <a href="#product-grid" class="bg-white border border-rose-200 text-rose-700 px-5 py-3 rounded-full">Flat Shoes</a>
+      <a href="#product-grid" class="bg-white border border-rose-200 text-rose-700 px-5 py-3 rounded-full">Tas</a>
+      <a href="#product-grid" class="bg-white border border-rose-200 text-rose-700 px-5 py-3 rounded-full">Aksesori</a>
+    </div>
+  </section>
+
+  <!-- Judul Katalog -->
+  <h3 class="text-2xl font-bold text-rose-800 mb-5">
+    Our Latest Collection
+  </h3>
+
+  <!-- Loading Produk -->
+  <div id="product-loading" class="text-center py-16 text-slate-500">
+    <div class="inline-block animate-spin text-3xl mb-3">⏳</div>
+    <p class="font-medium">Memuat katalog produk dari Google Sheets...</p>
+  </div>
+
+  <!-- Tempat Menampilkan Produk -->
+  <div id="product-grid"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+  </div>
+
+</main>
+
+<!-- Profil Toko -->
+<section class="bg-white py-8 text-center border-t">
+  <h2 class="text-xl font-bold text-rose-800">
     About Our Store
   </h2>
   <p class="text-slate-600 mt-2">
@@ -50,6 +90,14 @@
     Happy Shopping.
   </p>
 </section>
+
+<!-- Footer Website -->
+<footer class="bg-white border-t py-6 text-center text-xs text-slate-500">
+  <p>© 2026 Seada.Store. All rights reserved.</p>
+  <p class="mt-1 font-semibold text-rose-600">
+    Official Fashion Store | Nandia Ramadhani
+  </p>
+</footer>
 
   <!-- Footer Website -->
   <footer class="bg-white border-t py-6 text-center text-xs text-slate-500">
@@ -102,6 +150,7 @@
 
     let products = [];
     let cart = [];
+    async function loadProducts() {
     <!-- Kategori Produk -->
     <section class="mb-8">
       <h3 class="text-2xl font-bold text-rose-800 mb-4">
